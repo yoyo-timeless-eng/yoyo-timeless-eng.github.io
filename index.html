@@ -3,32 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>雋永英文｜GEPT 全民英檢・國中會考・TOEIC・成人實戰英文 線上一對一教學</title>
-  <meta name="description" content="雋永英文：文藻英語翻譯科班出身、5 年以上全職線上教學、累積 5,000+ 堂實戰。專攻 GEPT、國中會考、TOEIC 與成人職場英文，NT$200 預約 25 分鐘程度診斷試聽。" />
-  <meta property="og:title" content="雋永英文｜專攻英文檢定與系統化教學" />
-  <meta property="og:description" content="累積 5,000+ 堂實戰，帶你穩拿高分與自信開口。NT$200 預約 25 分鐘程度診斷試聽。" />
+  <title>雋永英文｜全民英檢・國中會考・兒童英文・成人會話 線上一對一與小班教學</title>
+  <meta name="description" content="雋永英文：文藻外語大學科班、5 年以上全職線上教學、累積 5,000+ 堂實戰。專精全民英檢、國中會考、劍橋兒童英語與成人實戰會話，NT$200 預約 25 分鐘體驗課。" />
+  <meta property="og:title" content="雋永英文｜把英文變成你帶得走的實力" />
+  <meta property="og:description" content="累積 5,000+ 堂線上實戰教學。一對一、2 人即成班小班、自研文法講義。NT$200 預約 25 分鐘體驗課。" />
   <meta property="og:type" content="website" />
-  <!-- 請替換為你的分享縮圖網址（建議 1200x630），例如：images/og-cover.jpg -->
+  <!-- 請替換為你的分享縮圖（建議 1200x630），例如 images/og-cover.jpg -->
   <meta property="og:image" content="images/og-cover.jpg" />
   <meta name="theme-color" content="#1B365D" />
 
-  <!-- Google Fonts：Noto Serif TC（標題）＋ Noto Sans TC（內文） -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            navy:   { DEFAULT: '#1B365D', 700: '#162C4C', 800: '#11233D', 50: '#EEF2F7' },
-            cream:  '#FAF8F5',
-            gold:   { DEFAULT: '#C5A059', light: '#E6D3A8', soft: '#F5EEDF' },
-            ink:    '#2D3748',
-            muted:  '#64748B',
+            navy:  { DEFAULT: '#1B365D', 700: '#162C4C', 800: '#11233D', 50: '#EEF2F7' },
+            cream: '#FAF8F5',
+            gold:  { DEFAULT: '#C5A059', light: '#E6D3A8', soft: '#F5EEDF' },
+            ink:   '#2D3748',
+            muted: '#64748B',
           },
           fontFamily: {
             serif: ['"Noto Serif TC"', 'serif'],
@@ -42,141 +40,119 @@
       },
     };
   </script>
-
-  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <style>
     body { font-family: "Noto Sans TC", system-ui, sans-serif; color: #2D3748; -webkit-font-smoothing: antialiased; }
     h1, h2, h3, .font-serif { font-family: "Noto Serif TC", serif; }
-    .gold-line { background: linear-gradient(90deg, transparent, #C5A059, transparent); height: 1px; }
     .section-eyebrow::before, .section-eyebrow::after { content: ""; display: inline-block; width: 28px; height: 1px; background: #C5A059; vertical-align: middle; margin: 0 12px; }
+    .gold-line { background: linear-gradient(90deg, transparent, #C5A059, transparent); height: 1px; }
 
-    /* 評價卡片切換動畫 */
-    .review-card { transition: opacity .35s ease, transform .35s ease; }
-    .review-card.is-hidden { opacity: 0; transform: translateY(8px); pointer-events: none; }
-    .review-card.is-gone { display: none; }
+    .pill.active { background: #1B365D; color: #fff; border-color: #1B365D; }
+    .course-panel { animation: fadeUp .4s ease; }
+    .review-card { animation: fadeUp .35s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-    /* 手風琴展開（grid-rows 技巧，高度流暢過渡） */
     .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
     .acc-item.open .acc-panel { grid-template-rows: 1fr; }
     .acc-item.open .acc-icon { transform: rotate(45deg); color: #C5A059; }
     .acc-icon { transition: transform .3s ease; }
 
-    /* 頁籤 active 樣式 */
-    .tab-btn.active { background: #1B365D; color: #fff; border-color: #1B365D; }
-
-    /* 進場淡入 */
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } * { animation: none !important; } }
 
-    /* 手機底部懸浮列預留空間 */
+    html { scroll-padding-top: 110px; }
     @media (max-width: 767px) { body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
+    .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
   </style>
 </head>
 
 <body class="bg-cream text-ink">
 
-  <!-- ===================== 頂部導覽列 Navbar ===================== -->
-  <header id="navbar" class="fixed inset-x-0 top-0 z-50 bg-cream/75 backdrop-blur-md border-b border-navy/5 transition-shadow">
-    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20">
-      <a href="#top" class="group flex items-center gap-3" aria-label="雋永英文 回到頂部">
-        <span class="hidden h-6 w-px bg-gold sm:block"></span>
-        <span class="font-serif text-xl font-bold tracking-[0.2em] text-navy md:text-2xl">雋永英文</span>
-        <span class="h-px w-6 bg-gold transition-all group-hover:w-10"></span>
-      </a>
-
-      <ul class="hidden items-center gap-8 text-[15px] font-medium text-ink md:flex">
-        <li><a href="#courses" class="transition hover:text-gold">課程方案</a></li>
-        <li><a href="#teachers" class="transition hover:text-gold">師資團隊</a></li>
-        <li><a href="#reviews" class="transition hover:text-gold">學員口碑</a></li>
-        <li><a href="#policy" class="transition hover:text-gold">上課須知</a></li>
-      </ul>
-
-      <div class="flex items-center gap-2">
-        <a data-link="trial" href="#" target="_blank" rel="noopener"
-           class="rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-white shadow-card transition hover:bg-gold">
-          預約試聽
+  <!-- ===================== 期間限定橫幅＋導覽列 ===================== -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-shadow">
+    <!-- 期間限定橫幅：活動結束後，可整段 <a> 刪除 -->
+    <a href="#group" data-tab-target="group" class="block bg-navy px-4 py-2 text-center text-[13px] font-medium text-white transition hover:bg-navy-700 md:text-sm">
+      🔥 2027 寒假會考／學測短期衝刺小班熱烈預約中！<span class="ml-1 text-gold underline underline-offset-4">了解小班方案 →</span>
+    </a>
+    <div class="border-b border-navy/5 bg-cream/80 backdrop-blur-md">
+      <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <a href="#top" class="group flex items-center gap-3" aria-label="雋永英文 回到頂部">
+          <span class="hidden h-6 w-px bg-gold sm:block"></span>
+          <span class="font-serif text-xl font-bold tracking-[0.2em] text-navy md:text-2xl">雋永英文</span>
+          <span class="h-px w-6 bg-gold transition-all group-hover:w-10"></span>
         </a>
-        <button id="menuBtn" class="rounded-full p-2 text-navy md:hidden" aria-label="開啟選單" aria-expanded="false">
-          <i data-lucide="menu" class="h-6 w-6"></i>
-        </button>
+        <ul class="hidden items-center gap-7 text-[15px] font-medium lg:flex">
+          <li><a href="#about" class="transition hover:text-gold">關於老師</a></li>
+          <li><a href="#courses" class="transition hover:text-gold">課程方案</a></li>
+          <li><a href="#reviews" class="transition hover:text-gold">學員口碑</a></li>
+          <li><a href="#booking" class="transition hover:text-gold">預約試聽</a></li>
+          <li><a href="#policy" class="transition hover:text-gold">上課須知</a></li>
+        </ul>
+        <div class="flex items-center gap-2">
+          <a href="#booking" class="rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-white shadow-card transition hover:bg-gold">預約試聽</a>
+          <button id="menuBtn" class="rounded-full p-2 text-navy lg:hidden" aria-label="開啟選單" aria-expanded="false"><i data-lucide="menu" class="h-6 w-6"></i></button>
+        </div>
+      </nav>
+      <div id="mobileMenu" class="hidden border-t border-navy/5 lg:hidden">
+        <ul class="flex flex-col px-5 py-2 text-base font-medium">
+          <li><a href="#about" class="block border-b border-navy/5 py-3">關於老師</a></li>
+          <li><a href="#courses" class="block border-b border-navy/5 py-3">課程方案</a></li>
+          <li><a href="#reviews" class="block border-b border-navy/5 py-3">學員口碑</a></li>
+          <li><a href="#booking" class="block border-b border-navy/5 py-3">預約試聽</a></li>
+          <li><a href="#policy" class="block py-3">上課須知</a></li>
+        </ul>
       </div>
-    </nav>
-
-    <!-- 手機版下拉選單 -->
-    <div id="mobileMenu" class="hidden border-t border-navy/5 bg-cream/95 backdrop-blur-md md:hidden">
-      <ul class="flex flex-col px-5 py-3 text-base font-medium">
-        <li><a href="#courses" class="block py-3 border-b border-navy/5">課程方案</a></li>
-        <li><a href="#teachers" class="block py-3 border-b border-navy/5">師資團隊</a></li>
-        <li><a href="#reviews" class="block py-3 border-b border-navy/5">學員口碑</a></li>
-        <li><a href="#policy" class="block py-3">上課須知</a></li>
-      </ul>
     </div>
   </header>
 
   <main id="top">
 
-    <!-- ===================== 區塊 1：Hero Section ===================== -->
-    <section class="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
-      <!-- 背景裝飾 -->
-      <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+    <!-- ===================== 首屏 Hero ===================== -->
+    <section class="relative overflow-hidden pb-16 pt-36 md:pb-24 md:pt-44">
+      <div class="pointer-events-none absolute -right-32 -top-20 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
       <div class="pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-navy/5 blur-3xl"></div>
 
       <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2 md:gap-14">
         <div class="reveal">
-          <span class="inline-flex flex-wrap items-center gap-x-2 rounded-full border border-gold/50 bg-white/70 px-4 py-1.5 text-xs font-medium tracking-wide text-navy md:text-sm">
-            <i data-lucide="award" class="h-4 w-4 text-gold"></i>
-            GEPT 全民英檢｜國中會考｜TOEIC｜成人實戰英文
+          <span class="inline-flex flex-wrap items-center gap-2 rounded-full border border-gold/50 bg-white/70 px-4 py-1.5 text-xs font-medium tracking-wide text-navy md:text-sm">
+            <i data-lucide="award" class="h-4 w-4 text-gold"></i>全民英檢｜國中會考｜劍橋兒童英語｜成人實戰會話
           </span>
-
-          <h1 class="mt-6 font-serif font-bold leading-snug text-navy">
-            <span class="block text-[28px] md:text-[40px]">專攻英文檢定與系統化教學</span>
-            <span class="mt-2 block text-xl leading-relaxed text-ink md:text-[26px]">
-              累積 <span class="text-gold">5,000+</span> 堂實戰，帶你穩拿高分與自信開口
-            </span>
+          <h1 class="mt-6 font-serif text-[28px] font-bold leading-snug text-navy md:text-[42px] md:leading-tight">
+            把英文變成你帶得走的實力，<br class="hidden sm:block" />而不只是考卷上的分數。
           </h1>
-
           <p class="mt-6 text-[15px] leading-8 text-muted md:text-base">
-            文藻英語翻譯科班出身、超過 5 年全職線上教學經驗。拒絕死背填鴨，透過獨家自研文法講義與一對一長期追蹤，為不同年齡與程度的學員，打造真正帶得走的英文底氣。
+            專精全民英檢、國中會考、劍橋兒童英語與成人實戰會話，量身打造的線上互動課堂。文藻外語大學科班出身、超過 5 年全職線上教學，透過自研講義與一對一長期追蹤，陪你建立真正帶得走的英文底氣。
           </p>
-
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <!-- 主按鈕：連結至 Google 表單（網址請於底部 script 的 LINKS.trial 替換） -->
             <a data-link="trial" href="#" target="_blank" rel="noopener"
                class="inline-flex items-center justify-center gap-2 rounded-full bg-navy px-6 py-4 text-[15px] font-medium text-white shadow-luxe transition hover:-translate-y-0.5 hover:bg-navy-700">
-              <i data-lucide="calendar-check" class="h-5 w-5 text-gold"></i>
-              預約 25 分鐘程度診斷試聽（NT$200）
+              <i data-lucide="calendar-check" class="h-5 w-5 text-gold"></i>預約 25 分鐘體驗課（NT$200）
             </a>
-            <a href="#courses"
+            <a data-link="line" href="#" target="_blank" rel="noopener"
                class="inline-flex items-center justify-center gap-2 rounded-full border border-gold px-6 py-4 text-[15px] font-medium text-navy transition hover:bg-gold hover:text-white">
-              檢定團班／文法講義搶先登記
-              <i data-lucide="arrow-down" class="h-4 w-4"></i>
+              <i data-lucide="message-circle" class="h-5 w-5"></i>LINE 官方帳號免費諮詢
             </a>
           </div>
         </div>
 
-        <!-- 右側：YouTube 自介影片 -->
         <div class="reveal">
           <div class="relative">
             <div class="absolute -inset-3 rounded-[28px] border border-gold/40"></div>
             <div class="relative aspect-video overflow-hidden rounded-3xl bg-navy shadow-luxe">
-              <!-- 請替換為你的 YouTube 自介影片嵌入網址：把 VIDEO_ID 換成影片 ID（例：https://www.youtube.com/watch?v=abc123 → abc123） -->
+              <!-- YouTube 自介影片：要換影片，把 a25jPAO4sJU 換成新的影片 ID（下方備用連結也要一起換） -->
               <iframe class="absolute inset-0 h-full w-full"
                       src="https://www.youtube.com/embed/a25jPAO4sJU?rel=0"
-                      title="雋永英文 Eunice 老師自我介紹"
-                      loading="lazy"
+                      title="雋永英文 Eunice 老師自我介紹" loading="lazy"
                       referrerpolicy="strict-origin-when-cross-origin"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowfullscreen></iframe>
             </div>
           </div>
           <p class="mt-5 flex items-center justify-center gap-2 text-sm text-muted">
-            <i data-lucide="play-circle" class="h-4 w-4 text-gold"></i>
-            花 2 分鐘認識 Eunice 老師的教學風格與口說節奏
+            <i data-lucide="play-circle" class="h-4 w-4 text-gold"></i>花 2 分鐘認識 Eunice 老師的教學風格與口說節奏
           </p>
-          <!-- 備用連結：萬一訪客的瀏覽器擋住嵌入影片，仍可直接到 YouTube 觀看 -->
           <p class="mt-2 text-center text-xs">
             <a href="https://www.youtube.com/watch?v=a25jPAO4sJU" target="_blank" rel="noopener" class="text-muted underline decoration-gold underline-offset-4 hover:text-gold">影片無法播放？點此到 YouTube 觀看</a>
           </p>
@@ -184,377 +160,371 @@
       </div>
     </section>
 
-    <!-- ===================== 區塊 2：數據信任條 ===================== -->
+    <!-- ===================== 數據信任條 ===================== -->
+    <!-- 請確認以下數字都有出處（例如舊平台評價紀錄、截圖），有變動時直接改數字即可 -->
     <section class="bg-navy py-12 text-white md:py-16">
       <div class="mx-auto grid max-w-6xl grid-cols-2 gap-y-10 px-5 md:grid-cols-4 md:divide-x md:divide-white/10">
         <div class="reveal text-center md:px-4">
-          <p class="font-serif text-3xl font-bold text-gold md:text-[42px]">5,000+ <span class="text-lg md:text-xl">堂</span></p>
-          <p class="mt-2 text-sm leading-6 text-white/80">累積線上實戰授課經驗</p>
+          <p class="font-serif text-3xl font-bold text-gold md:text-[42px]">5,000+ <span class="text-lg">堂</span></p>
+          <p class="mt-2 text-sm leading-6 text-white/80">累積全職線上教學實戰</p>
         </div>
         <div class="reveal text-center md:px-4">
-          <p class="font-serif text-3xl font-bold text-gold md:text-[42px]">5+ <span class="text-lg md:text-xl">年</span></p>
-          <p class="mt-2 text-sm leading-6 text-white/80">全職線上英語教學資歷</p>
+          <p class="font-serif text-3xl font-bold text-gold md:text-[42px]">554+ <span class="text-lg">則</span></p>
+          <p class="mt-2 text-sm leading-6 text-white/80">真實學生與家長回饋</p>
         </div>
         <div class="reveal text-center md:px-4">
-          <p class="font-serif text-3xl font-bold text-gold md:text-[42px]">4 <span class="text-lg md:text-xl">年+</span></p>
-          <p class="mt-2 text-sm leading-6 text-white/80">學生長期續課陪跑<br class="md:hidden" /><span class="text-white/60">（從小五一路帶至國三）</span></p>
+          <p class="font-serif text-3xl font-bold text-gold md:text-[42px]">99.8%</p>
+          <p class="mt-2 text-sm leading-6 text-white/80">五星好評口碑</p>
         </div>
         <div class="reveal text-center md:px-4">
-          <p class="font-serif text-3xl font-bold text-gold md:text-[42px]">100%</p>
-          <p class="mt-2 text-sm leading-6 text-white/80">專屬雲端學習紀錄與自研系統講義</p>
+          <p class="font-serif text-3xl font-bold text-gold md:text-[42px]">4 <span class="text-lg">年+</span></p>
+          <p class="mt-2 text-sm leading-6 text-white/80">學生長期續課陪跑<br /><span class="text-white/60">（從小五一路帶至國三）</span></p>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 區塊 3：三軌課程產品地圖 ===================== -->
-    <section id="courses" class="scroll-mt-20 bg-white py-20 md:py-28">
+    <!-- ===================== 關於老師＋師資團隊 ===================== -->
+    <section id="about" class="bg-cream py-20 md:py-28">
       <div class="mx-auto max-w-6xl px-5">
         <div class="reveal text-center">
-          <p class="section-eyebrow text-xs font-medium tracking-[0.3em] text-gold">COURSES</p>
-          <h2 class="mt-4 font-serif text-2xl font-bold leading-snug text-navy md:text-4xl">量身打造的學習路徑，從檢定衝刺到系統扎根</h2>
-        </div>
-
-        <div class="mt-14 grid gap-8 lg:grid-cols-3">
-
-          <!-- 卡片 1：主力 -->
-          <article class="reveal relative flex flex-col rounded-3xl border-2 border-gold bg-white p-7 shadow-luxe md:p-8 lg:-translate-y-3">
-            <span class="absolute -top-4 left-7 inline-flex items-center gap-1 rounded-full bg-gold px-4 py-1.5 text-xs font-bold tracking-wider text-white shadow">
-              <i data-lucide="crown" class="h-3.5 w-3.5"></i> 最多學員選擇
-            </span>
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy text-gold"><i data-lucide="user-check" class="h-6 w-6"></i></div>
-            <h3 class="mt-5 font-serif text-xl font-bold text-navy md:text-2xl">1 對 1 檢定與客製化課程</h3>
-            <p class="mt-3 text-sm leading-7 text-muted"><span class="font-medium text-ink">適用對象：</span>GEPT（初／中／中高級）、國中教育會考、TOEIC 多益、劍橋兒童英檢（YLE）、IELTS、商務簡報與成人日常會話。</p>
-            <ul class="mt-6 space-y-3 text-[15px] leading-7">
-              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>依程度與目標日期客製進度，弱點精準擊破</li>
-              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>每堂提供專屬學習筆記與課後複習方向</li>
-              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>彈性時長：50 分鐘／100 分鐘，每堂 <strong class="text-navy">NT$700 起</strong></li>
-              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>方案選擇：提供 10 堂、20 堂與客製化堂數規劃</li>
-            </ul>
-            <div class="mt-auto pt-7">
-              <p class="rounded-2xl bg-gold-soft px-4 py-3 text-sm font-medium text-navy">
-                <i data-lucide="sparkles" class="mr-1 inline h-4 w-4 text-gold"></i>初次見面｜25 分鐘程度診斷＋試教體驗價 NT$200
-              </p>
-              <a data-link="trial" href="#" target="_blank" rel="noopener"
-                 class="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-navy py-4 font-medium text-white transition hover:bg-gold">
-                立即預約一對一試聽 <i data-lucide="arrow-right" class="h-4 w-4"></i>
-              </a>
-            </div>
-          </article>
-
-          <!-- 卡片 2：團班候補 -->
-          <article class="reveal relative flex flex-col rounded-3xl border border-navy/10 bg-cream p-7 shadow-card md:p-8">
-            <span class="absolute -top-4 left-7 rounded-full border border-gold bg-white px-4 py-1.5 text-xs font-bold tracking-wider text-gold">滿 4 人即開班</span>
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-navy ring-1 ring-gold/40"><i data-lucide="users" class="h-6 w-6"></i></div>
-            <h3 class="mt-5 font-serif text-xl font-bold text-navy md:text-2xl">檢定衝刺小班團班（候補募集）</h3>
-            <p class="mt-3 text-sm leading-7 text-muted"><span class="font-medium text-ink">適用對象：</span>準備 GEPT 初級／中級、國中會考文法總複習，喜歡同儕互動與高 CP 值密集訓練的學生。</p>
-            <ul class="mt-6 space-y-3 text-[15px] leading-7">
-              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>4～6 人精緻小班制，確保每位學生都有開口與提問機會</li>
-              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>系統化拆解歷屆考題邏輯與高頻陷阱</li>
-              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>固定進度督促，克服獨自備考的拖延症</li>
-            </ul>
-            <div class="mt-auto pt-7">
-              <p class="rounded-2xl bg-white px-4 py-3 text-sm font-medium text-navy ring-1 ring-navy/5">
-                <i data-lucide="bookmark" class="mr-1 inline h-4 w-4 text-gold"></i>免先付費，優先保留開班名額與早鳥優惠
-              </p>
-              <a data-link="group" href="#" target="_blank" rel="noopener"
-                 class="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-navy py-4 font-medium text-navy transition hover:border-gold hover:bg-gold hover:text-white">
-                登記團班開課許願表 <i data-lucide="arrow-right" class="h-4 w-4"></i>
-              </a>
-            </div>
-          </article>
-
-          <!-- 卡片 3：知識商品 -->
-          <article class="reveal relative flex flex-col rounded-3xl border border-navy/10 bg-cream p-7 shadow-card md:p-8">
-            <span class="absolute -top-4 left-7 rounded-full bg-navy px-4 py-1.5 text-xs font-bold tracking-wider text-gold">獨家自研</span>
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-navy ring-1 ring-gold/40"><i data-lucide="book-open-text" class="h-6 w-6"></i></div>
-            <h3 class="mt-5 font-serif text-xl font-bold text-navy md:text-2xl">24 堂 GEPT 核心文法系統講義</h3>
-            <p class="mt-3 text-sm leading-7 text-muted"><span class="font-medium text-ink">適用對象：</span>想用系統架構徹底搞懂英文文法、需要高效複習工具的自學者與考生。</p>
-            <ul class="mt-6 space-y-3 text-[15px] leading-7">
-              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>濃縮 5,000+ 堂教學最常卡關的文法盲點</li>
-              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>圖表化整理＋精選實戰例題，告別零碎死背</li>
-              <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>規劃電子版、實體裝訂版，並將陸續推出配套影音課程包</li>
-            </ul>
-            <div class="mt-auto pt-7">
-              <p class="rounded-2xl bg-white px-4 py-3 text-sm font-medium text-navy ring-1 ring-navy/5">
-                <i data-lucide="gift" class="mr-1 inline h-4 w-4 text-gold"></i>開放搶先登記預購與索取試閱章節
-              </p>
-              <a data-link="handout" href="#" target="_blank" rel="noopener"
-                 class="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-navy py-4 font-medium text-navy transition hover:border-gold hover:bg-gold hover:text-white">
-                搶先登記講義試閱 <i data-lucide="arrow-right" class="h-4 w-4"></i>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 區塊 4：師資團隊 ===================== -->
-    <section id="teachers" class="scroll-mt-20 bg-cream py-20 md:py-28">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="reveal text-center">
-          <p class="section-eyebrow text-xs font-medium tracking-[0.3em] text-gold">TEACHERS</p>
+          <p class="section-eyebrow text-xs font-medium tracking-[0.3em] text-gold">ABOUT</p>
           <h2 class="mt-4 font-serif text-2xl font-bold leading-snug text-navy md:text-4xl">科班底蘊 × 嚴選團隊，<br class="md:hidden" />為你的學習品質層層把關</h2>
         </div>
 
-        <div class="mt-14 grid gap-8 md:grid-cols-2">
-          <!-- 師資卡 1 -->
-          <article class="reveal rounded-3xl bg-white p-7 shadow-card md:p-9">
-            <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+        <div class="mt-14 grid gap-8 lg:grid-cols-5">
+          <!-- 創辦人 -->
+          <article class="reveal rounded-3xl bg-white p-7 shadow-card md:p-10 lg:col-span-3">
+            <div class="flex flex-col items-center gap-7 sm:flex-row sm:items-start">
               <div class="relative shrink-0">
-                <div class="absolute -inset-1.5 rounded-full border border-gold/60"></div>
-                <!-- 請替換為你的專業照路徑，例如：images/eunice.jpg（建議正方形 600x600） -->
-                <img src="images/eunice.jpg" alt="Eunice（小呦老師）專業照"
-                     onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'flex h-32 w-32 items-center justify-center rounded-full bg-navy-50 font-serif text-3xl font-bold text-navy',textContent:'E'}))"
-                     class="relative h-32 w-32 rounded-full object-cover" />
+                <div class="absolute -inset-2 rounded-[28px] border border-gold/60"></div>
+                <!-- 請替換為你的形象照路徑：images/eunice.jpg（建議正方形 800x800 以上） -->
+                <img src="images/eunice.jpg" alt="小呦老師 Eunice 形象照"
+                     onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'relative flex h-40 w-40 flex-col items-center justify-center rounded-3xl bg-navy-50 text-center text-xs leading-5 text-muted',innerHTML:'<span class=&quot;font-serif text-4xl font-bold text-navy&quot;>E</span>形象照位置<br>建議 800×800'}))"
+                     class="relative h-40 w-40 rounded-3xl object-cover" />
               </div>
               <div class="text-center sm:text-left">
                 <p class="text-xs font-medium tracking-[0.2em] text-gold">創辦人暨首席講師</p>
-                <h3 class="mt-2 font-serif text-2xl font-bold text-navy">Eunice（小呦老師）</h3>
+                <h3 class="mt-2 font-serif text-2xl font-bold text-navy md:text-3xl">小呦老師 Eunice</h3>
+                <p class="mt-3 text-[15px] leading-7 text-muted">擅長將複雜的檢定文法化繁為簡，營造輕鬆、敢開口的全英文與雙語引導環境。</p>
               </div>
             </div>
-            <div class="mt-6 flex flex-wrap justify-center gap-2 sm:justify-start">
-              <span class="rounded-full border border-gold/50 bg-gold-soft px-3 py-1 text-xs font-medium text-navy">文藻英語與翻譯科班</span>
-              <span class="rounded-full border border-gold/50 bg-gold-soft px-3 py-1 text-xs font-medium text-navy">美國加州交換留學</span>
-              <span class="rounded-full border border-gold/50 bg-gold-soft px-3 py-1 text-xs font-medium text-navy">國際展覽口譯經驗</span>
-              <span class="rounded-full border border-gold/50 bg-gold-soft px-3 py-1 text-xs font-medium text-navy">5,000+ 堂實戰</span>
-            </div>
-            <p class="mt-6 text-[15px] leading-8 text-ink/90">
-              擅長將複雜的檢定文法化繁為簡，並營造輕鬆、敢開口的全英文與雙語引導環境。專攻 GEPT 全民英檢、國中會考、TOEIC 及成人職場表達，陪伴多位學生從國小一路穩定進步至國中會考與通過各級檢定。
-            </p>
+            <ul class="mt-8 space-y-4 text-[15px] leading-7">
+              <li class="flex gap-3"><i data-lucide="graduation-cap" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>文藻外語大學翻譯系／英文系畢業，曾赴美國加州擔任交換學生</li>
+              <li class="flex gap-3"><i data-lucide="clock" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>超過 5 年全職線上教學經驗，累計授課破 5,000 堂</li>
+              <li class="flex gap-3"><i data-lucide="mic" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>曾任國際展覽現場口譯，擅長將道地語感與考試技巧系統化拆解</li>
+              <li class="flex gap-3"><i data-lucide="presentation" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>結合 AI 輔助教材與 Canva 互動簡報，課後皆提供客製化重點整理</li>
+            </ul>
           </article>
 
-          <!-- 師資卡 2 -->
-          <article class="reveal rounded-3xl bg-white p-7 shadow-card md:p-9">
-            <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
-              <div class="relative shrink-0">
-                <div class="absolute -inset-1.5 rounded-3xl border border-gold/60"></div>
-                <!-- 請替換為你的團隊形象照／插圖路徑，例如：images/team.jpg -->
-                <img src="images/team.jpg" alt="雋永英文 合作師資團隊形象照"
-                     onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'flex h-32 w-32 items-center justify-center rounded-3xl bg-navy-50 text-navy',innerHTML:'<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;44&quot; height=&quot;44&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2&quot;/><circle cx=&quot;9&quot; cy=&quot;7&quot; r=&quot;4&quot;/><path d=&quot;M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75&quot;/></svg>'}))"
-                     class="relative h-32 w-32 rounded-3xl object-cover" />
-              </div>
-              <div class="text-center sm:text-left">
+          <!-- 合作師資 -->
+          <article class="reveal flex flex-col rounded-3xl bg-white p-7 shadow-card md:p-10 lg:col-span-2">
+            <div class="flex items-center gap-4">
+              <!-- 請替換為團隊形象照：images/team.jpg -->
+              <img src="images/team.jpg" alt="雋永英文 合作師資團隊"
+                   onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-navy-50 font-serif text-xl font-bold text-navy',textContent:'團'}))"
+                   class="h-16 w-16 shrink-0 rounded-2xl object-cover" />
+              <div>
                 <p class="text-xs font-medium tracking-[0.2em] text-gold">教學品質統一把關</p>
-                <h3 class="mt-2 font-serif text-2xl font-bold text-navy">嚴選合作師資團隊</h3>
+                <h3 class="mt-1 font-serif text-xl font-bold text-navy">嚴選合作師資團隊</h3>
               </div>
             </div>
-            <div class="mt-6 flex flex-wrap justify-center gap-2 sm:justify-start">
+            <div class="mt-6 flex flex-wrap gap-2">
               <span class="rounded-full border border-gold/50 bg-gold-soft px-3 py-1 text-xs font-medium text-navy">文藻語文科班</span>
               <span class="rounded-full border border-gold/50 bg-gold-soft px-3 py-1 text-xs font-medium text-navy">多益 970 金色證書</span>
               <span class="rounded-full border border-gold/50 bg-gold-soft px-3 py-1 text-xs font-medium text-navy">兒童與基礎扎根專長</span>
             </div>
-            <p class="mt-6 text-[15px] leading-8 text-ink/90">
-              為讓每位學生都能配對到最適合的引導節奏，「雋永英文」嚴選同為語文科班出身、具備高分檢定實力（如多益 970 分）的合作師資。所有課程皆依循品牌標準化教案與進度追蹤，專攻兒童英文、劍橋 YLE 與國小至國中基礎銜接。
-            </p>
+            <p class="mt-6 text-[15px] leading-8 text-ink/90">為讓每位學生都配對到最適合的引導節奏，「雋永英文」嚴選同為語文科班出身、具備高分檢定實力（如多益 970 分）的合作師資。所有課程皆依循品牌標準化教案與進度追蹤，專攻兒童英文、劍橋 YLE 與國小至國中基礎銜接。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 區塊 5：分類口碑評價牆 ===================== -->
-    <!--
-      【如何替換為真實評價】
-      1. 每張評價是一個 <article class="review-card" data-category="...">。
-      2. data-category 可用值：gept（GEPT 與檢定）、exam（國中會考與升學）、adult（成人會話與職場）。頁籤會依此自動篩選。
-      3. 修改：亮點金句標題（h3）、學員身分（.reviewer）、心得文字（p）。
-      4. 截圖：把 <img src="images/review-1.jpg"> 改成你的截圖路徑即可；若沒有截圖，整段 <figure> 刪掉即可。
-      5. 以下 6 則為「範例文字」，正式上線前請務必換成學生／家長同意公開的真實評價，並刪除「範例內容」小標。
-      6. 要新增評價：複製一整個 <article> 貼上再修改即可。
-    -->
-    <section id="reviews" class="scroll-mt-20 bg-white py-20 md:py-28">
+    <!-- ===================== 課程方案（頁籤切換） ===================== -->
+    <!-- 價格修改：直接改下方數字即可。建議與「學生堂數與餘額自動計算表」的價目頁保持一致 -->
+    <section id="courses" class="bg-white py-20 md:py-28">
       <div class="mx-auto max-w-6xl px-5">
         <div class="reveal text-center">
-          <p class="section-eyebrow text-xs font-medium tracking-[0.3em] text-gold">TESTIMONIALS</p>
-          <h2 class="mt-4 font-serif text-2xl font-bold leading-snug text-navy md:text-4xl">來自真實學員與家長的口碑見證</h2>
+          <p class="section-eyebrow text-xs font-medium tracking-[0.3em] text-gold">COURSES</p>
+          <h2 class="mt-4 font-serif text-2xl font-bold leading-snug text-navy md:text-4xl">量身打造的學習路徑，<br class="md:hidden" />從檢定衝刺到系統扎根</h2>
         </div>
 
-        <!-- 頁籤（手機可橫向滑動） -->
-        <div class="reveal -mx-5 mt-10 overflow-x-auto px-5 md:mx-0 md:px-0">
-          <div role="tablist" aria-label="評價分類" class="flex w-max gap-2 md:mx-auto">
-            <button role="tab" data-filter="all"   class="tab-btn active whitespace-nowrap rounded-full border border-navy/15 px-5 py-2.5 text-sm font-medium text-navy transition hover:border-gold">全部評價</button>
-            <button role="tab" data-filter="gept"  class="tab-btn whitespace-nowrap rounded-full border border-navy/15 px-5 py-2.5 text-sm font-medium text-navy transition hover:border-gold">GEPT 與檢定</button>
-            <button role="tab" data-filter="exam"  class="tab-btn whitespace-nowrap rounded-full border border-navy/15 px-5 py-2.5 text-sm font-medium text-navy transition hover:border-gold">國中會考與升學</button>
-            <button role="tab" data-filter="adult" class="tab-btn whitespace-nowrap rounded-full border border-navy/15 px-5 py-2.5 text-sm font-medium text-navy transition hover:border-gold">成人會話與職場</button>
+        <div class="no-scrollbar -mx-5 mt-10 overflow-x-auto px-5">
+          <div role="tablist" class="mx-auto flex w-max gap-2">
+            <button role="tab" data-course-tab="private" class="pill active whitespace-nowrap rounded-full border border-navy/15 px-5 py-2.5 text-sm font-medium text-navy transition hover:border-gold">一對一課程</button>
+            <button role="tab" data-course-tab="group" class="pill whitespace-nowrap rounded-full border border-navy/15 px-5 py-2.5 text-sm font-medium text-navy transition hover:border-gold">小班團班｜2 人即成班</button>
+            <button role="tab" data-course-tab="handout" class="pill whitespace-nowrap rounded-full border border-navy/15 px-5 py-2.5 text-sm font-medium text-navy transition hover:border-gold">自研文法講義</button>
           </div>
         </div>
 
-        <div id="reviewGrid" class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
-          <!-- 評價 1｜GEPT -->
-          <article class="review-card flex flex-col rounded-3xl border border-navy/10 bg-cream p-6 md:p-7" data-category="gept">
-            <div class="flex items-center justify-between">
-              <span class="rounded-full bg-navy px-3 py-1 text-xs font-medium text-white">GEPT 與檢定</span>
-              <span class="demo-tag text-[11px] text-muted">範例內容</span>
+        <!-- 一對一 -->
+        <div data-course-panel="private" class="course-panel mt-10">
+          <div class="flex flex-col items-start justify-between gap-5 rounded-3xl border-2 border-gold bg-gold-soft/60 p-6 md:flex-row md:items-center md:p-8">
+            <div>
+              <span class="rounded-full bg-gold px-3 py-1 text-xs font-bold text-white">初次見面</span>
+              <h3 class="mt-3 font-serif text-xl font-bold text-navy md:text-2xl">體驗課程｜25 分鐘程度檢測與學習規劃</h3>
+              <p class="mt-2 text-sm leading-7 text-muted">程度快速診斷、學習目標盤點、實際片段試教，課後給你專屬課程建議，完全不強迫推銷。</p>
             </div>
-            <i data-lucide="quote" class="mt-5 h-7 w-7 text-gold"></i>
-            <h3 class="mt-3 font-serif text-lg font-bold leading-snug text-navy">自編講義超清晰！順利通過 GEPT 檢定</h3>
-            <p class="mt-3 text-[15px] leading-7 text-ink/90">老師整理的講義把重點和難點分得很清楚，考前只要照著講義複習就很好吸收。考試時好幾題都是課堂上練過的題型，真的直接派上用場！</p>
-            <!-- 可選：評價截圖。請替換為你的截圖路徑；不需要可整段刪除 -->
-            <figure class="review-shot mt-5 hidden"><img src="images/review-1.jpg" alt="學員評價對話截圖" loading="lazy" class="w-full rounded-2xl border border-navy/10" /></figure>
-            <p class="reviewer mt-auto pt-5 text-sm text-muted"><span class="mr-2 inline-block h-px w-5 bg-gold align-middle"></span>GEPT 中級考生｜高一學生</p>
-          </article>
-
-          <!-- 評價 2｜會考 -->
-          <article class="review-card flex flex-col rounded-3xl border border-navy/10 bg-cream p-6 md:p-7" data-category="exam">
-            <div class="flex items-center justify-between">
-              <span class="rounded-full bg-gold px-3 py-1 text-xs font-medium text-white">國中會考與升學</span>
-              <span class="demo-tag text-[11px] text-muted">範例內容</span>
+            <div class="flex shrink-0 items-center gap-5">
+              <p class="font-serif text-3xl font-bold text-navy">NT$200</p>
+              <a data-link="trial" href="#" target="_blank" rel="noopener" class="rounded-full bg-navy px-6 py-3.5 font-medium text-white transition hover:bg-gold">立即預約</a>
             </div>
-            <i data-lucide="quote" class="mt-5 h-7 w-7 text-gold"></i>
-            <h3 class="mt-3 font-serif text-lg font-bold leading-snug text-navy">從小五一路上到國三，孩子從排斥變主動學</h3>
-            <p class="mt-3 text-[15px] leading-7 text-ink/90">孩子以前一聽到英文就排斥，跟著老師上了四年多，現在會主動問問題、自己複習。老師的耐心與長期陪伴，讓我們全家都很信任。</p>
-            <figure class="review-shot mt-5 hidden"><img src="images/review-2.jpg" alt="家長評價對話截圖" loading="lazy" class="w-full rounded-2xl border border-navy/10" /></figure>
-            <p class="reviewer mt-auto pt-5 text-sm text-muted"><span class="mr-2 inline-block h-px w-5 bg-gold align-middle"></span>國三學生家長｜長期續課 4 年</p>
-          </article>
+          </div>
 
-          <!-- 評價 3｜成人 -->
-          <article class="review-card flex flex-col rounded-3xl border border-navy/10 bg-cream p-6 md:p-7" data-category="adult">
-            <div class="flex items-center justify-between">
-              <span class="rounded-full border border-navy px-3 py-1 text-xs font-medium text-navy">成人會話與職場</span>
-              <span class="demo-tag text-[11px] text-muted">範例內容</span>
+          <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <!-- 兒童英文 -->
+            <article class="flex flex-col rounded-3xl border border-navy/10 bg-cream p-6 shadow-card">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-navy ring-1 ring-gold/40"><i data-lucide="smile" class="h-5 w-5"></i></div>
+              <h3 class="mt-4 font-serif text-lg font-bold text-navy">兒童英文</h3>
+              <p class="mt-1 text-xs text-muted">25 分鐘／堂</p>
+              <p class="mt-3 text-sm leading-6 text-ink/80">劍橋 Starters–Flyers、自然發音，用遊戲化互動建立聽說基礎。</p>
+              <p class="mt-auto border-t border-navy/10 pt-4 text-sm text-muted">每堂 <span class="font-serif text-2xl font-bold text-navy">NT$450</span> 起</p>
+            </article>
+            <!-- 一般會話 -->
+            <article class="flex flex-col rounded-3xl border border-navy/10 bg-cream p-6 shadow-card">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-navy ring-1 ring-gold/40"><i data-lucide="messages-square" class="h-5 w-5"></i></div>
+              <h3 class="mt-4 font-serif text-lg font-bold text-navy">一般日常會話</h3>
+              <p class="mt-1 text-xs text-muted">50 分鐘／堂</p>
+              <p class="mt-3 text-sm leading-6 text-ink/80">生活與旅遊情境實戰，即時糾正發音與用字，練到敢開口。</p>
+              <p class="mt-auto border-t border-navy/10 pt-4 text-sm text-muted">每堂 <span class="font-serif text-2xl font-bold text-navy">NT$600</span> 起</p>
+            </article>
+            <!-- 檢定升學（主力） -->
+            <article class="relative flex flex-col rounded-3xl border-2 border-gold bg-white p-6 shadow-luxe">
+              <span class="absolute -top-3.5 left-6 inline-flex items-center gap-1 rounded-full bg-gold px-3 py-1 text-xs font-bold text-white"><i data-lucide="crown" class="h-3.5 w-3.5"></i>最多學員選擇</span>
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold"><i data-lucide="target" class="h-5 w-5"></i></div>
+              <h3 class="mt-4 font-serif text-lg font-bold text-navy">檢定與升學衝刺</h3>
+              <p class="mt-1 text-xs text-muted">50 分鐘／堂</p>
+              <p class="mt-3 text-sm leading-6 text-ink/80">全民英檢初／中／中高級、國中會考、多益。依目標日期客製進度，弱點精準擊破。</p>
+              <p class="mt-auto border-t border-navy/10 pt-4 text-sm text-muted">每堂 <span class="font-serif text-2xl font-bold text-navy">NT$800</span> 起</p>
+            </article>
+            <!-- 商務口譯 -->
+            <article class="flex flex-col rounded-3xl border border-navy/10 bg-cream p-6 shadow-card">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-navy ring-1 ring-gold/40"><i data-lucide="briefcase" class="h-5 w-5"></i></div>
+              <h3 class="mt-4 font-serif text-lg font-bold text-navy">成人商務與口譯訓練</h3>
+              <p class="mt-1 text-xs text-muted">50 分鐘／堂</p>
+              <p class="mt-3 text-sm leading-6 text-ink/80">商務簡報、會議與職場表達，結合口譯實務經驗的進階訓練。</p>
+              <p class="mt-auto border-t border-navy/10 pt-4 text-sm text-muted">每堂 <span class="font-serif text-2xl font-bold text-navy">NT$1,000</span> 起</p>
+            </article>
+          </div>
+          <div class="mt-8 flex flex-col gap-4 rounded-3xl bg-navy p-6 text-white md:flex-row md:items-center md:justify-between md:p-8">
+            <div>
+              <p class="flex items-center gap-2 font-serif text-lg font-bold"><i data-lucide="file-text" class="h-5 w-5 text-gold"></i>體驗課後，提供你的專屬學習規劃與報價</p>
+              <p class="mt-2 text-sm leading-7 text-white/80">實際費用依課程類別、師資安排與堂數方案而定，10 堂／20 堂方案另享優惠。青少年與成人亦可安排 100 分鐘連堂，每堂皆提供專屬學習筆記與課後複習方向。</p>
             </div>
-            <i data-lucide="quote" class="mt-5 h-7 w-7 text-gold"></i>
-            <h3 class="mt-3 font-serif text-lg font-bold leading-snug text-navy">不再怕全英文簡報，口說流暢度大幅提升</h3>
-            <p class="mt-3 text-[15px] leading-7 text-ink/90">課程直接用我工作上的簡報情境來練習，老師會即時糾正用字與發音，也教我更自然的說法。現在上台報告比以前從容很多。</p>
-            <figure class="review-shot mt-5 hidden"><img src="images/review-3.jpg" alt="學員評價對話截圖" loading="lazy" class="w-full rounded-2xl border border-navy/10" /></figure>
-            <p class="reviewer mt-auto pt-5 text-sm text-muted"><span class="mr-2 inline-block h-px w-5 bg-gold align-middle"></span>外商行銷專員｜上班族</p>
-          </article>
+            <a data-link="line" href="#" target="_blank" rel="noopener" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-medium text-white transition hover:bg-white hover:text-navy"><i data-lucide="message-circle" class="h-5 w-5"></i>LINE 詢問方案</a>
+          </div>
+        </div>
 
-          <!-- 評價 4｜GEPT -->
-          <article class="review-card flex flex-col rounded-3xl border border-navy/10 bg-cream p-6 md:p-7" data-category="gept">
-            <div class="flex items-center justify-between">
-              <span class="rounded-full bg-navy px-3 py-1 text-xs font-medium text-white">GEPT 與檢定</span>
-              <span class="demo-tag text-[11px] text-muted">範例內容</span>
+        <!-- 小班團班 -->
+        <div id="group" data-course-panel="group" class="course-panel mt-10 hidden">
+          <div class="grid gap-8 lg:grid-cols-5">
+            <div class="lg:col-span-2">
+              <span class="rounded-full border border-gold bg-white px-3 py-1 text-xs font-bold text-gold">2 人即成班｜最多 4 人</span>
+              <h3 class="mt-4 font-serif text-2xl font-bold leading-snug text-navy">檢定衝刺與會話小班</h3>
+              <p class="mt-3 text-[15px] leading-8 text-ink/90">適合想要同儕互動、更高 CP 值的學生。可以自己揪同學、朋友、家人一起報名，也可以登記許願表，由我們幫你媒合同程度的夥伴。</p>
+              <ul class="mt-5 space-y-3 text-[15px] leading-7">
+                <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>2～4 人精緻小班，每位學生都有開口與提問機會</li>
+                <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>系統化拆解歷屆考題邏輯與高頻陷阱</li>
+                <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>固定進度督促，克服獨自備考的拖延症</li>
+              </ul>
+              <div class="mt-6 rounded-2xl bg-navy p-5 text-white">
+                <p class="flex items-center gap-2 font-medium"><i data-lucide="flame" class="h-5 w-5 text-gold"></i>2027 寒假會考／學測短期衝刺小班</p>
+                <p class="mt-2 text-sm leading-7 text-white/80">寒假與考前另開精緻主題小班，歡迎加 LINE 詢問最新開班時段。</p>
+              </div>
+              <a data-link="group" href="#" target="_blank" rel="noopener" class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-navy py-4 font-medium text-white transition hover:bg-gold">登記團班開課許願表 <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
             </div>
-            <i data-lucide="quote" class="mt-5 h-7 w-7 text-gold"></i>
-            <h3 class="mt-3 font-serif text-lg font-bold leading-snug text-navy">精準抓出聽力與閱讀盲點，備考不再像無頭蒼蠅</h3>
-            <p class="mt-3 text-[15px] leading-7 text-ink/90">第一堂診斷就點出我聽力抓不到關鍵字、閱讀太花時間的問題。老師教的解題順序和技巧很實用，練習方向終於清楚了。</p>
-            <figure class="review-shot mt-5 hidden"><img src="images/review-4.jpg" alt="學員評價對話截圖" loading="lazy" class="w-full rounded-2xl border border-navy/10" /></figure>
-            <p class="reviewer mt-auto pt-5 text-sm text-muted"><span class="mr-2 inline-block h-px w-5 bg-gold align-middle"></span>GEPT 中高級考生｜大學生</p>
-          </article>
 
-          <!-- 評價 5｜會考 -->
-          <article class="review-card flex flex-col rounded-3xl border border-navy/10 bg-cream p-6 md:p-7" data-category="exam">
-            <div class="flex items-center justify-between">
-              <span class="rounded-full bg-gold px-3 py-1 text-xs font-medium text-white">國中會考與升學</span>
-              <span class="demo-tag text-[11px] text-muted">範例內容</span>
+            <div class="space-y-6 lg:col-span-3">
+              <!-- 團班價格只顯示起價；實際報價於體驗課或 LINE 諮詢時提供 -->
+              <div class="rounded-3xl border-2 border-gold bg-white p-7 shadow-card md:p-8">
+                <p class="text-sm text-muted">小班團班｜每人每堂 50 分鐘</p>
+                <p class="mt-2 text-muted">每人每堂 <span class="font-serif text-4xl font-bold text-navy">NT$330</span> 起</p>
+                <div class="mt-6 grid gap-3 sm:grid-cols-3">
+                  <div class="rounded-2xl bg-cream p-4 text-center"><p class="font-serif text-lg font-bold text-navy">2 人班</p><p class="mt-1 text-xs text-muted">好友、手足一起報名</p></div>
+                  <div class="rounded-2xl bg-cream p-4 text-center"><p class="font-serif text-lg font-bold text-navy">3 人班</p><p class="mt-1 text-xs text-muted">每人更優惠</p></div>
+                  <div class="rounded-2xl bg-gold-soft p-4 text-center ring-1 ring-gold"><p class="font-serif text-lg font-bold text-navy">4 人班</p><p class="mt-1 text-xs text-muted">每人最划算</p></div>
+                </div>
+                <p class="mt-6 text-sm leading-7 text-ink/80">開設<strong class="text-navy">一般日常會話</strong>與<strong class="text-navy">檢定升學衝刺</strong>兩種小班，人數越多每人越划算。實際費用依課程類別、班級人數與堂數方案而定，歡迎 LINE 詢問最新開班與報價。</p>
+                <a data-link="line" href="#" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 font-medium text-navy underline decoration-gold decoration-2 underline-offset-4 hover:text-gold"><i data-lucide="message-circle" class="h-4 w-4"></i>LINE 詢問團班報價</a>
+              </div>
+              <p class="flex gap-2 text-sm leading-7 text-muted"><i data-lucide="info" class="mt-1 h-4 w-4 shrink-0 text-gold"></i>若有同學中途退出、班級人數變少，剩下的同學自下一堂起改依新人數單價計算，也可選擇將剩餘金額轉為一對一堂數。</p>
             </div>
-            <i data-lucide="quote" class="mt-5 h-7 w-7 text-gold"></i>
-            <h3 class="mt-3 font-serif text-lg font-bold leading-snug text-navy">每次課後都有清楚筆記，家長非常放心</h3>
-            <p class="mt-3 text-[15px] leading-7 text-ink/90">每堂課結束都會收到學習筆記和下次複習方向，孩子學到哪裡、哪裡還需要加強一目了然，不用再擔心線上課看不到進度。</p>
-            <figure class="review-shot mt-5 hidden"><img src="images/review-5.jpg" alt="家長評價對話截圖" loading="lazy" class="w-full rounded-2xl border border-navy/10" /></figure>
-            <p class="reviewer mt-auto pt-5 text-sm text-muted"><span class="mr-2 inline-block h-px w-5 bg-gold align-middle"></span>國二學生家長</p>
-          </article>
+          </div>
+        </div>
 
-          <!-- 評價 6｜成人 -->
-          <article class="review-card flex flex-col rounded-3xl border border-navy/10 bg-cream p-6 md:p-7" data-category="adult">
-            <div class="flex items-center justify-between">
-              <span class="rounded-full border border-navy px-3 py-1 text-xs font-medium text-navy">成人會話與職場</span>
-              <span class="demo-tag text-[11px] text-muted">範例內容</span>
+        <!-- 自研講義 -->
+        <div data-course-panel="handout" class="course-panel mt-10 hidden">
+          <article class="mx-auto grid max-w-4xl gap-8 rounded-3xl border border-navy/10 bg-cream p-7 shadow-card md:grid-cols-5 md:p-10">
+            <div class="md:col-span-3">
+              <span class="rounded-full bg-navy px-3 py-1 text-xs font-bold text-gold">獨家自研</span>
+              <h3 class="mt-4 font-serif text-2xl font-bold text-navy">24 堂 GEPT 核心文法系統講義</h3>
+              <p class="mt-3 text-sm leading-7 text-muted"><span class="font-medium text-ink">適用對象：</span>想用系統架構徹底搞懂英文文法、需要高效複習工具的自學者與考生。</p>
+              <ul class="mt-5 space-y-3 text-[15px] leading-7">
+                <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>濃縮 5,000+ 堂教學最常卡關的文法盲點</li>
+                <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>圖表化整理＋精選實戰例題，告別零碎死背</li>
+                <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-gold"></i>規劃電子版、實體裝訂版，並將陸續推出配套影音課程包</li>
+              </ul>
             </div>
-            <i data-lucide="quote" class="mt-5 h-7 w-7 text-gold"></i>
-            <h3 class="mt-3 font-serif text-lg font-bold leading-snug text-navy">氣氛輕鬆又有架構，終於找到能長久堅持的英文課</h3>
-            <p class="mt-3 text-[15px] leading-7 text-ink/90">以前上英文課總是很緊張，這裡的氣氛很放鬆，說錯也不會有壓力，但每堂課都有明確主題和進度。這是我第一次上英文課超過半年。</p>
-            <figure class="review-shot mt-5 hidden"><img src="images/review-6.jpg" alt="學員評價對話截圖" loading="lazy" class="w-full rounded-2xl border border-navy/10" /></figure>
-            <p class="reviewer mt-auto pt-5 text-sm text-muted"><span class="mr-2 inline-block h-px w-5 bg-gold align-middle"></span>成人會話學員｜工程師</p>
+            <div class="flex flex-col justify-center gap-4 md:col-span-2">
+              <p class="rounded-2xl bg-white px-4 py-3 text-sm font-medium text-navy ring-1 ring-navy/5"><i data-lucide="gift" class="mr-1 inline h-4 w-4 text-gold"></i>開放搶先登記預購與索取試閱章節</p>
+              <a data-link="handout" href="#" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2 rounded-full bg-navy py-4 font-medium text-white transition hover:bg-gold">搶先登記講義試閱 <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 區塊 6：透明制度與 FAQ ===================== -->
-    <section id="policy" class="scroll-mt-20 bg-cream py-20 md:py-28">
+    <!-- ===================== 學生評價與上榜牆 ===================== -->
+    <!-- 評價內容不寫在這裡，請到檔案底部 <script> 最上方的 REVIEWS_DATA 新增或修改 -->
+    <section id="reviews" class="bg-cream py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="reveal text-center">
+          <p class="section-eyebrow text-xs font-medium tracking-[0.3em] text-gold">TESTIMONIALS</p>
+          <h2 class="mt-4 font-serif text-2xl font-bold leading-snug text-navy md:text-4xl">學生評價與上榜牆</h2>
+          <p class="mt-3 text-sm text-muted">來自真實學員與家長的口碑見證，記錄每一次的進步與上榜</p>
+        </div>
+        <div class="no-scrollbar -mx-5 mt-10 overflow-x-auto px-5">
+          <div id="reviewTabs" role="tablist" class="mx-auto flex w-max gap-2"></div>
+        </div>
+        <div id="reviewGrid" class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+        <p id="reviewEmpty" class="mt-10 hidden text-center text-sm text-muted">這個分類的評價整理中，敬請期待！</p>
+      </div>
+    </section>
+
+    <!-- ===================== 線上預約區 ===================== -->
+    <section id="booking" class="bg-white py-20 md:py-28">
+      <div class="mx-auto max-w-5xl px-5">
+        <div class="reveal text-center">
+          <p class="section-eyebrow text-xs font-medium tracking-[0.3em] text-gold">BOOKING</p>
+          <h2 class="mt-4 font-serif text-2xl font-bold leading-snug text-navy md:text-4xl">線上預約時段</h2>
+          <p class="mt-3 text-sm text-muted">開放往後 2–3 個月預約，選好時段即可保留</p>
+        </div>
+
+        <div class="reveal mt-10 overflow-hidden rounded-3xl border border-navy/10 bg-cream shadow-card">
+          <!-- 在此貼上 Cal.com 或 Google Calendar 預約時間表嵌入碼 -->
+          <!-- 做法：把下面整個 <div id="bookingMock"> … </div> 刪掉，換成你的嵌入碼，例如：
+               <iframe src="https://cal.com/你的帳號/trial?embed=true" class="h-[720px] w-full" loading="lazy"></iframe> -->
+          <div id="bookingMock" class="p-6 md:p-10">
+            <div class="flex items-center justify-between">
+              <p class="font-serif text-lg font-bold text-navy">預約時間表（示意畫面）</p>
+              <span class="rounded-full bg-gold-soft px-3 py-1 text-xs text-navy">即將開放線上預約</span>
+            </div>
+            <div class="mt-6 grid grid-cols-7 gap-2 text-center text-xs text-muted">
+              <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+            </div>
+            <div id="mockDays" class="mt-2 grid grid-cols-7 gap-2 text-center text-sm"></div>
+            <div class="mt-8 flex flex-col items-center gap-3 border-t border-navy/10 pt-8 text-center sm:flex-row sm:justify-center">
+              <a data-link="line" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-navy px-6 py-3.5 font-medium text-white transition hover:bg-gold"><i data-lucide="message-circle" class="h-5 w-5"></i>前往 LINE 預約</a>
+              <a data-link="trial" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full border border-gold px-6 py-3.5 font-medium text-navy transition hover:bg-gold hover:text-white">填寫 NT$200 體驗課表單</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 上課須知＋FAQ ===================== -->
+    <section id="policy" class="bg-cream py-20 md:py-28">
       <div class="mx-auto max-w-5xl px-5">
         <div class="reveal text-center">
           <p class="section-eyebrow text-xs font-medium tracking-[0.3em] text-gold">GUIDELINES & FAQ</p>
           <h2 class="mt-4 font-serif text-2xl font-bold leading-snug text-navy md:text-4xl">上課須知與常見問題</h2>
         </div>
 
-        <!-- 制度雙欄卡 -->
-        <div class="mt-12 grid gap-6 md:grid-cols-2">
-          <div class="reveal rounded-3xl border-t-4 border-gold bg-white p-7 shadow-card md:p-8">
-            <div class="flex items-center gap-3">
-              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold"><i data-lucide="calendar-clock" class="h-5 w-5"></i></span>
-              <h3 class="font-serif text-xl font-bold text-navy">請假與改期規範</h3>
-            </div>
-            <p class="mt-5 text-[15px] leading-8">為保障師生雙方權益與固定排課品質，如需請假或調整上課時間，請務必於<strong class="text-navy underline decoration-gold decoration-2 underline-offset-4">課前 12～24 小時</strong>透過官方 LINE 提前通知。</p>
+        <!-- 規則數字若調整，請同步修改計算表的「價目與規則」頁 -->
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="reveal rounded-3xl border-t-4 border-gold bg-white p-7 shadow-card">
+            <div class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold"><i data-lucide="calendar-clock" class="h-5 w-5"></i></span><h3 class="font-serif text-lg font-bold text-navy">請假與改期</h3></div>
+            <ul class="mt-5 space-y-3 text-sm leading-7">
+              <li><strong class="text-navy">一對一：</strong>開課前 <strong class="text-navy underline decoration-gold decoration-2 underline-offset-4">24 小時</strong>以 LINE 通知，即可免費改期。</li>
+              <li><strong class="text-navy">小班團班：</strong>開課前 <strong class="text-navy underline decoration-gold decoration-2 underline-offset-4">12 小時</strong>以 LINE 通知，不扣堂。</li>
+              <li><strong class="text-navy">次數上限：</strong>10 堂方案 2 次、20 堂方案 4 次。</li>
+              <li>超過時限、超過次數或未通知缺席，皆視同上課扣堂；老師因故取消則不扣堂並另行補課。</li>
+            </ul>
           </div>
-          <div class="reveal rounded-3xl border-t-4 border-gold bg-white p-7 shadow-card md:p-8">
-            <div class="flex items-center gap-3">
-              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold"><i data-lucide="receipt-text" class="h-5 w-5"></i></span>
-              <h3 class="font-serif text-xl font-bold text-navy">方案與購課須知</h3>
-            </div>
-            <p class="mt-5 text-[15px] leading-8">所有預付堂數方案（10 堂／20 堂／客製方案）皆已享有專屬課程優惠，<strong class="text-navy underline decoration-gold decoration-2 underline-offset-4">完成購課後恕不退費</strong>。建議新同學先預約 NT$200 試聽課，確認教學風格與互動契合後再安心報名。</p>
+          <div class="reveal rounded-3xl border-t-4 border-gold bg-white p-7 shadow-card">
+            <div class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold"><i data-lucide="hourglass" class="h-5 w-5"></i></span><h3 class="font-serif text-lg font-bold text-navy">課程效期</h3></div>
+            <ul class="mt-5 space-y-3 text-sm leading-7">
+              <li><strong class="text-navy">10 堂方案：</strong>自購課日起 <strong class="text-navy underline decoration-gold decoration-2 underline-offset-4">4 個月</strong>內完成。</li>
+              <li><strong class="text-navy">20 堂方案：</strong>自購課日起 <strong class="text-navy underline decoration-gold decoration-2 underline-offset-4">8 個月</strong>內完成。</li>
+              <li>固定排課能確保學習節奏與進步幅度，也讓老師為每位學生保留穩定時段。</li>
+            </ul>
+          </div>
+          <div class="reveal rounded-3xl border-t-4 border-gold bg-white p-7 shadow-card">
+            <div class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold"><i data-lucide="receipt-text" class="h-5 w-5"></i></span><h3 class="font-serif text-lg font-bold text-navy">購課須知</h3></div>
+            <ul class="mt-5 space-y-3 text-sm leading-7">
+              <li>多堂數方案皆已享專屬優惠，售出後不提供現金退費。</li>
+              <li>若中斷上課，未完成堂數將轉化為同等價值的<strong class="text-navy">專屬客製化自學講義與練習教材</strong>。</li>
+              <li>建議先預約 NT$200 體驗課，確認教學風格契合後再安心報名。</li>
+            </ul>
           </div>
         </div>
 
-        <!-- 手風琴 FAQ -->
         <div id="faq" class="mt-12 divide-y divide-navy/10 overflow-hidden rounded-3xl bg-white shadow-card">
+          <!-- 新增 FAQ：複製一整個 acc-item 區塊即可 -->
           <div class="acc-item">
             <button class="acc-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left md:px-8 md:py-6" aria-expanded="false">
-              <span class="flex gap-3 font-medium text-navy md:text-lg"><span class="font-serif font-bold text-gold">Q1</span>25 分鐘體驗課（NT$200）會進行哪些內容？</span>
-              <i data-lucide="plus" class="acc-icon h-5 w-5 shrink-0 text-navy"></i>
+              <span class="flex gap-3 font-medium text-navy md:text-lg"><span class="font-serif font-bold text-gold">Q1</span>上課使用什麼軟體？會提供教材嗎？</span><i data-lucide="plus" class="acc-icon h-5 w-5 shrink-0 text-navy"></i>
             </button>
-            <div class="acc-panel"><div class="overflow-hidden"><p class="px-6 pb-6 pl-[3.25rem] text-[15px] leading-8 text-ink/90 md:px-8 md:pl-[4rem]">包含 1 對 1 程度快速診斷、學習目標盤點、實際片段試教，並在課後給予專屬的課程與教材建議，完全不強迫推銷。</p></div></div>
+            <div class="acc-panel"><div class="overflow-hidden"><p class="px-6 pb-6 pl-[3.25rem] text-[15px] leading-8 text-ink/90 md:px-8 md:pl-[4rem]">使用 Google Meet 或 Zoom 線上授課，有電腦或平板搭配穩定網路與耳麥即可。每堂課皆提供專屬客製簡報與課後重點整理。</p></div></div>
           </div>
           <div class="acc-item">
             <button class="acc-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left md:px-8 md:py-6" aria-expanded="false">
-              <span class="flex gap-3 font-medium text-navy md:text-lg"><span class="font-serif font-bold text-gold">Q2</span>英文基礎比較弱，或很久沒碰英文適合報名嗎？</span>
-              <i data-lucide="plus" class="acc-icon h-5 w-5 shrink-0 text-navy"></i>
+              <span class="flex gap-3 font-medium text-navy md:text-lg"><span class="font-serif font-bold text-gold">Q2</span>臨時有事可以請假或調課嗎？</span><i data-lucide="plus" class="acc-icon h-5 w-5 shrink-0 text-navy"></i>
             </button>
-            <div class="acc-panel"><div class="overflow-hidden"><p class="px-6 pb-6 pl-[3.25rem] text-[15px] leading-8 text-ink/90 md:px-8 md:pl-[4rem]">非常適合！超過一半的學員都是從基礎重建開始，老師會依照你的吸收速度客製講義，用聽得懂的方式一步步建立自信。</p></div></div>
+            <div class="acc-panel"><div class="overflow-hidden"><p class="px-6 pb-6 pl-[3.25rem] text-[15px] leading-8 text-ink/90 md:px-8 md:pl-[4rem]">可以。一對一課程於開課前 24 小時、小班團班於開課前 12 小時透過 LINE 通知，即可免費改期不扣堂（10 堂方案 2 次、20 堂方案 4 次）。互重彼此時間，讓排課品質穩定。</p></div></div>
           </div>
           <div class="acc-item">
             <button class="acc-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left md:px-8 md:py-6" aria-expanded="false">
-              <span class="flex gap-3 font-medium text-navy md:text-lg"><span class="font-serif font-bold text-gold">Q3</span>上課需要準備什麼設備與軟體？</span>
-              <i data-lucide="plus" class="acc-icon h-5 w-5 shrink-0 text-navy"></i>
+              <span class="flex gap-3 font-medium text-navy md:text-lg"><span class="font-serif font-bold text-gold">Q3</span>購買多堂數方案後若中斷上課如何處理？</span><i data-lucide="plus" class="acc-icon h-5 w-5 shrink-0 text-navy"></i>
             </button>
-            <div class="acc-panel"><div class="overflow-hidden"><p class="px-6 pb-6 pl-[3.25rem] text-[15px] leading-8 text-ink/90 md:px-8 md:pl-[4rem]">全程使用 Google Meet 線上進行，只要有電腦或平板搭配穩定網路與耳麥即可上課，不需額外下載複雜軟體。</p></div></div>
+            <div class="acc-panel"><div class="overflow-hidden"><p class="px-6 pb-6 pl-[3.25rem] text-[15px] leading-8 text-ink/90 md:px-8 md:pl-[4rem]">優惠課包售出後不提供現金退費，未完成堂數將轉化為同等價值的專屬客製化自學講義與練習教材提供給學生。</p></div></div>
           </div>
           <div class="acc-item">
             <button class="acc-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left md:px-8 md:py-6" aria-expanded="false">
-              <span class="flex gap-3 font-medium text-navy md:text-lg"><span class="font-serif font-bold text-gold">Q4</span>「檢定小班團班」大約什麼時候會開課？</span>
-              <i data-lucide="plus" class="acc-icon h-5 w-5 shrink-0 text-navy"></i>
+              <span class="flex gap-3 font-medium text-navy md:text-lg"><span class="font-serif font-bold text-gold">Q4</span>該如何知道自己適合哪種課程？</span><i data-lucide="plus" class="acc-icon h-5 w-5 shrink-0 text-navy"></i>
             </button>
-            <div class="acc-panel"><div class="overflow-hidden"><p class="px-6 pb-6 pl-[3.25rem] text-[15px] leading-8 text-ink/90 md:px-8 md:pl-[4rem]">目前採預約許願制，只要填寫登記表單留下目標檢定與可上課時段，同程度滿 4 人即會由官方 LINE 優先通知開班！</p></div></div>
+            <div class="acc-panel"><div class="overflow-hidden"><p class="px-6 pb-6 pl-[3.25rem] text-[15px] leading-8 text-ink/90 md:px-8 md:pl-[4rem]">建議先預約 NT$200／25 分鐘體驗課，或直接私訊 LINE 官方帳號免費評估，老師會依你的程度與目標推薦最合適的方案。</p></div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left md:px-8 md:py-6" aria-expanded="false">
+              <span class="flex gap-3 font-medium text-navy md:text-lg"><span class="font-serif font-bold text-gold">Q5</span>小班團班什麼時候開課？一定要自己找同學嗎？</span><i data-lucide="plus" class="acc-icon h-5 w-5 shrink-0 text-navy"></i>
+            </button>
+            <div class="acc-panel"><div class="overflow-hidden"><p class="px-6 pb-6 pl-[3.25rem] text-[15px] leading-8 text-ink/90 md:px-8 md:pl-[4rem]">不一定！2 人即可成班。你可以自己揪伴報名，也可以填寫許願表留下目標與可上課時段，同程度一湊齊就由官方 LINE 優先通知開班。</p></div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left md:px-8 md:py-6" aria-expanded="false">
+              <span class="flex gap-3 font-medium text-navy md:text-lg"><span class="font-serif font-bold text-gold">Q6</span>英文基礎比較弱，或很久沒碰英文適合報名嗎？</span><i data-lucide="plus" class="acc-icon h-5 w-5 shrink-0 text-navy"></i>
+            </button>
+            <div class="acc-panel"><div class="overflow-hidden"><p class="px-6 pb-6 pl-[3.25rem] text-[15px] leading-8 text-ink/90 md:px-8 md:pl-[4rem]">非常適合！許多學員都是從基礎重建開始，老師會依照你的吸收速度客製講義，用聽得懂的方式一步步建立自信。</p></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 最終轉換區 CTA ===================== -->
+    <!-- ===================== 最終轉換區 ===================== -->
     <section class="relative overflow-hidden bg-navy py-20 text-white md:py-24">
       <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold/15 blur-3xl"></div>
       <div class="relative mx-auto max-w-4xl px-5 text-center">
         <div class="gold-line mx-auto w-40"></div>
         <h2 class="reveal mt-8 font-serif text-2xl font-bold leading-relaxed md:text-4xl md:leading-relaxed">準備好為自己的英文實力，<br />做一次最值得的投資了嗎？</h2>
         <div class="reveal mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href="https://line.me/R/ti/p/@065bfkrj" target="_blank" rel="noopener"
-             class="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-4 font-medium text-white shadow-luxe transition hover:-translate-y-0.5 hover:bg-white hover:text-navy">
-            <i data-lucide="message-circle" class="h-5 w-5"></i> 加入官方 LINE 免費諮詢
-          </a>
-          <a data-link="trial" href="#" target="_blank" rel="noopener"
-             class="inline-flex items-center justify-center gap-2 rounded-full border border-gold px-7 py-4 font-medium text-white transition hover:bg-gold">
-            <i data-lucide="calendar-check" class="h-5 w-5"></i> 預約 NT$200 試聽
-          </a>
+          <a data-link="line" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-4 font-medium text-white shadow-luxe transition hover:-translate-y-0.5 hover:bg-white hover:text-navy"><i data-lucide="message-circle" class="h-5 w-5"></i>加入官方 LINE 免費諮詢</a>
+          <a data-link="trial" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full border border-gold px-7 py-4 font-medium text-white transition hover:bg-gold"><i data-lucide="calendar-check" class="h-5 w-5"></i>預約 NT$200 體驗課</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ===================== 頁尾 Footer ===================== -->
   <footer class="bg-navy-800 pb-10 pt-14 text-white/80">
     <div class="mx-auto max-w-6xl px-5">
       <div class="flex flex-col items-center gap-8 md:flex-row md:justify-between">
         <div class="text-center md:text-left">
           <p class="font-serif text-2xl font-bold tracking-[0.2em] text-white">雋永英文</p>
           <div class="mx-auto mt-3 h-px w-12 bg-gold md:mx-0"></div>
-          <p class="mt-3 text-sm text-white/60">GEPT・國中會考・TOEIC・成人實戰英文｜線上一對一教學</p>
+          <p class="mt-3 text-sm text-white/60">全民英檢・國中會考・兒童英文・成人會話｜線上一對一與小班教學</p>
         </div>
         <ul class="flex flex-col items-center gap-4 text-sm sm:flex-row sm:gap-8">
-          <li><a href="https://line.me/R/ti/p/@065bfkrj" target="_blank" rel="noopener" class="flex items-center gap-2 transition hover:text-gold"><i data-lucide="message-circle" class="h-4 w-4 text-gold"></i>LINE 官方帳號：@065bfkrj</a></li>
+          <li><a data-link="line" href="#" target="_blank" rel="noopener" class="flex items-center gap-2 transition hover:text-gold"><i data-lucide="message-circle" class="h-4 w-4 text-gold"></i>LINE 官方帳號：@065bfkrj</a></li>
           <li><a href="https://www.instagram.com/yoyo.timeless.eng/" target="_blank" rel="noopener" class="flex items-center gap-2 transition hover:text-gold"><i data-lucide="instagram" class="h-4 w-4 text-gold"></i>Instagram：@yoyo.timeless.eng</a></li>
-          <!-- Threads 連結網址請於底部 script 的 LINKS.threads 替換 -->
           <li><a data-link="threads" href="#" target="_blank" rel="noopener" class="flex items-center gap-2 transition hover:text-gold"><i data-lucide="at-sign" class="h-4 w-4 text-gold"></i>Threads</a></li>
         </ul>
       </div>
@@ -562,94 +532,178 @@
     </div>
   </footer>
 
-  <!-- ===================== 手機版底部固定 CTA 條 ===================== -->
-  <div class="fixed inset-x-0 bottom-0 z-50 border-t border-navy/10 bg-white/90 px-3 pt-3 backdrop-blur-md md:hidden"
-       style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));">
+  <!-- 手機版底部固定 CTA -->
+  <div class="fixed inset-x-0 bottom-0 z-50 border-t border-navy/10 bg-white/90 px-3 pt-3 backdrop-blur-md md:hidden" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));">
     <div class="flex gap-2">
-      <a href="https://line.me/R/ti/p/@065bfkrj" target="_blank" rel="noopener"
-         class="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-gold py-3 text-sm font-medium text-navy active:bg-gold-soft">
-        <i data-lucide="message-circle" class="h-4 w-4 text-gold"></i> 加入官方 LINE
-      </a>
-      <a data-link="trial" href="#" target="_blank" rel="noopener"
-         class="flex flex-[1.3] items-center justify-center gap-1.5 rounded-full bg-navy py-3 text-sm font-medium text-white active:bg-gold">
-        <i data-lucide="calendar-check" class="h-4 w-4 text-gold"></i> 預約 NT$200 試聽
-      </a>
+      <a data-link="line" href="#" target="_blank" rel="noopener" class="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-gold py-3 text-sm font-medium text-navy active:bg-gold-soft"><i data-lucide="message-circle" class="h-4 w-4 text-gold"></i>LINE 諮詢</a>
+      <a data-link="trial" href="#" target="_blank" rel="noopener" class="flex flex-[1.4] items-center justify-center gap-1.5 rounded-full bg-navy py-3 text-sm font-medium text-white active:bg-gold"><i data-lucide="calendar-check" class="h-4 w-4 text-gold"></i>預約 NT$200 體驗課</a>
     </div>
   </div>
 
   <script>
-    /* =========================================================
+    /* =====================================================================
+       ★ 學生評價資料 REVIEWS_DATA ★
+       ---------------------------------------------------------------------
+       新增一筆評價：複製下面任一個 { ... }, 區塊，貼在陣列裡，改內容即可。
+       最新的放最上面，網站就會顯示在最前面。
+
+         {
+           name: '王同學',                      // 學生稱呼（建議匿名，例：國二 林同學／陳媽媽）
+           category: 'gept',                   // 分類：gept 全民英檢｜exam 國中會考｜kids 兒童英文｜adult 成人會話
+           stars: 5,                           // 星等 1～5
+           date: '2026-11',                    // 評價日期
+           title: '一句亮點金句',                 // 卡片標題
+           content: '心得內容……',                // 評價內文
+           milestone: '進階見證：初級→中級過關',    // 選填：學習里程碑／二次上榜徽章，不需要就整行刪除
+           image: 'images/review-1.jpg',       // 選填：評價截圖路徑，不需要就整行刪除
+         },
+
+       同一位老學生再次進步時，再新增一筆、在 milestone 寫上新的里程碑即可累積紀錄。
+       ⚠ 下方 6 筆是「範例」（sample: true 會顯示「範例內容」小字），正式上線前請全部換成真實評價。
+       ===================================================================== */
+    const REVIEWS_DATA = [
+      {
+        name: '高一 陳同學', category: 'gept', stars: 5, date: '2026-10', sample: true,
+        title: '自編講義超清晰！順利通過全民英檢中級',
+        content: '老師整理的講義把重點和難點分得很清楚，考前照著講義複習就很好吸收，考試時好幾題都是課堂上練過的題型。',
+        milestone: '進階見證：初級→中級過關',
+      },
+      {
+        name: '國三 林媽媽', category: 'exam', stars: 5, date: '2026-09', sample: true,
+        title: '從小五一路上到國三，孩子從排斥變主動學',
+        content: '孩子以前一聽到英文就排斥，跟著老師上了四年多，現在會主動問問題、自己複習。老師的耐心與長期陪伴，讓我們全家都很信任。',
+        milestone: '長期陪跑 4 年',
+      },
+      {
+        name: '小二 Amy 的爸爸', category: 'kids', stars: 5, date: '2026-08', sample: true,
+        title: '自然發音學得好開心，每週都期待上課',
+        content: '老師用很多互動遊戲和圖卡，孩子不知不覺就能拼讀單字。課後還有簡單的複習重點，家長在家也能陪著練習。',
+        milestone: '劍橋 Starters 準備中',
+      },
+      {
+        name: '外商行銷 Kelly', category: 'adult', stars: 5, date: '2026-07', sample: true,
+        title: '不再怕全英文簡報，口說流暢度大幅提升',
+        content: '課程直接用我工作上的簡報情境來練習，老師即時糾正用字與發音，也教我更自然的說法。現在上台報告比以前從容很多。',
+      },
+      {
+        name: '國二 王同學', category: 'exam', stars: 5, date: '2026-06', sample: true,
+        title: '每次課後都有清楚筆記，家長非常放心',
+        content: '每堂課結束都會收到學習筆記和下次複習方向，孩子學到哪裡、哪裡還需要加強一目了然。',
+      },
+      {
+        name: '工程師 Jason', category: 'adult', stars: 5, date: '2026-05', sample: true,
+        title: '氣氛輕鬆又有架構，終於找到能長久堅持的英文課',
+        content: '說錯也不會有壓力，但每堂課都有明確主題和進度。這是我第一次上英文課超過半年。',
+      },
+    ];
+
+    /* =====================================================================
        ★ 連結設定區：只要改這裡，全站對應按鈕會自動更新 ★
-       ========================================================= */
+       ===================================================================== */
     const LINKS = {
-      // 請替換為你的「NT$200 試聽預約」Google 表單網址
-      trial:   'https://forms.gle/請替換為你的試聽表單',
-      // 請替換為你的「團班開課許願」Google 表單網址
-      group:   'https://forms.gle/請替換為你的團班表單',
-      // 請替換為你的「文法講義試閱登記」Google 表單網址
-      handout: 'https://forms.gle/請替換為你的講義表單',
-      // 請替換為你的 Threads 個人頁網址，例如 https://www.threads.net/@yoyo.timeless.eng
-      threads: 'https://www.threads.net/@請替換為你的帳號',
+      line:    'https://line.me/R/ti/p/@065bfkrj',             // LINE 官方帳號
+      trial:   'https://forms.gle/請替換為你的體驗課表單',          // 請替換為你的 NT$200 體驗課 Google 表單網址
+      group:   'https://forms.gle/請替換為你的團班許願表單',        // 請替換為你的團班許願 Google 表單網址
+      handout: 'https://forms.gle/請替換為你的講義登記表單',        // 請替換為你的講義試閱登記 Google 表單網址
+      threads: 'https://www.threads.net/@請替換為你的帳號',        // 請替換為你的 Threads 網址
     };
-    document.querySelectorAll('[data-link]').forEach(a => {
-      const url = LINKS[a.dataset.link];
-      if (url) a.href = url;
+
+    /* ======================= 以下為網站功能程式，一般不需修改 ======================= */
+    const CATEGORIES = [
+      { key: 'all',   label: '全部' },
+      { key: 'gept',  label: '全民英檢' },
+      { key: 'exam',  label: '國中會考' },
+      { key: 'kids',  label: '兒童英文' },
+      { key: 'adult', label: '成人會話' },
+    ];
+    const catLabel = k => (CATEGORIES.find(c => c.key === k) || {}).label || '';
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    // 套用連結
+    document.querySelectorAll('[data-link]').forEach(a => { const u = LINKS[a.dataset.link]; if (u) a.href = u; });
+
+    // 評價牆
+    const tabsEl = document.getElementById('reviewTabs');
+    const gridEl = document.getElementById('reviewGrid');
+    const emptyEl = document.getElementById('reviewEmpty');
+    function renderReviews(filter) {
+      const list = REVIEWS_DATA.filter(r => filter === 'all' || r.category === filter);
+      gridEl.innerHTML = list.map(r => `
+        <article class="review-card flex flex-col rounded-3xl border border-navy/10 bg-white p-6 shadow-card md:p-7">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-navy px-3 py-1 text-xs font-medium text-white">${esc(catLabel(r.category))}</span>
+            ${r.sample ? '<span class="text-[11px] text-muted">範例內容</span>' : ''}
+          </div>
+          <div class="mt-4 flex items-center gap-0.5 text-gold" aria-label="${Number(r.stars) || 5} 顆星">
+            ${'★'.repeat(Math.max(0, Math.min(5, Number(r.stars) || 5)))}<span class="text-navy/15">${'★'.repeat(5 - Math.max(0, Math.min(5, Number(r.stars) || 5)))}</span>
+          </div>
+          <h3 class="mt-3 font-serif text-lg font-bold leading-snug text-navy">${esc(r.title)}</h3>
+          ${r.milestone ? `<span class="mt-3 inline-flex w-fit items-center gap-1 rounded-full border border-gold bg-gold-soft px-3 py-1 text-xs font-bold text-navy">🏅 ${esc(r.milestone)}</span>` : ''}
+          <p class="mt-3 text-[15px] leading-7 text-ink/90">${esc(r.content)}</p>
+          ${r.image ? `<img src="${esc(r.image)}" alt="評價截圖" loading="lazy" class="mt-5 w-full rounded-2xl border border-navy/10" onerror="this.remove()" />` : ''}
+          <div class="mt-auto flex items-center justify-between pt-5 text-sm text-muted">
+            <span><span class="mr-2 inline-block h-px w-5 bg-gold align-middle"></span>${esc(r.name)}</span>
+            <span>${esc(r.date)}</span>
+          </div>
+        </article>`).join('');
+      emptyEl.classList.toggle('hidden', list.length > 0);
+    }
+    tabsEl.innerHTML = CATEGORIES.map((c, i) =>
+      `<button role="tab" data-filter="${c.key}" class="pill ${i === 0 ? 'active' : ''} whitespace-nowrap rounded-full border border-navy/15 px-5 py-2.5 text-sm font-medium text-navy transition hover:border-gold">${c.label}<span class="ml-1 text-xs opacity-60">${c.key === 'all' ? REVIEWS_DATA.length : REVIEWS_DATA.filter(r => r.category === c.key).length}</span></button>`
+    ).join('');
+    tabsEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-filter]'); if (!btn) return;
+      tabsEl.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderReviews(btn.dataset.filter);
     });
+    renderReviews('all');
 
-    // Lucide icons
-    lucide.createIcons();
-
-    // 手機選單
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuBtn.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('hidden') === false;
-      menuBtn.setAttribute('aria-expanded', open);
-    });
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-
-    // Navbar 捲動陰影
-    const navbar = document.getElementById('navbar');
-    const onScroll = () => navbar.classList.toggle('shadow-card', window.scrollY > 10);
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-    // 評價頁籤篩選
-    const tabs = document.querySelectorAll('.tab-btn');
-    const cards = document.querySelectorAll('.review-card');
-    tabs.forEach(tab => tab.addEventListener('click', () => {
-      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-      tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
-      const f = tab.dataset.filter;
-      cards.forEach(card => {
-        const show = f === 'all' || card.dataset.category === f;
-        if (show) {
-          card.classList.remove('is-gone');
-          requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('is-hidden')));
-        } else {
-          card.classList.add('is-hidden');
-          setTimeout(() => { if (card.classList.contains('is-hidden')) card.classList.add('is-gone'); }, 300);
-        }
-      });
+    // 課程頁籤
+    const courseTabs = document.querySelectorAll('[data-course-tab]');
+    function showCourse(key) {
+      courseTabs.forEach(b => { const on = b.dataset.courseTab === key; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+      document.querySelectorAll('[data-course-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.coursePanel !== key));
+    }
+    courseTabs.forEach(b => b.addEventListener('click', () => showCourse(b.dataset.courseTab)));
+    // 頂部橫幅：點擊後切到團班頁籤並捲動
+    document.querySelectorAll('[data-tab-target]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); showCourse(a.dataset.tabTarget);
+      document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
     }));
 
-    // 評價截圖：圖片存在才顯示（避免出現破圖）
-    document.querySelectorAll('.review-shot img').forEach(img => {
-      img.addEventListener('load', () => img.closest('.review-shot').classList.remove('hidden'));
-    });
+    // 預約示意日曆（嵌入正式預約表後此段自動失效）
+    const mock = document.getElementById('mockDays');
+    if (mock) {
+      const open = [2, 3, 5, 8, 9, 10, 12, 15, 16, 17, 19, 22, 23, 24, 26];
+      mock.innerHTML = Array.from({ length: 28 }, (_, i) => {
+        const d = i + 1, on = open.includes(i);
+        return `<span class="rounded-xl py-2.5 ${on ? 'bg-white font-medium text-navy ring-1 ring-gold/50' : 'text-muted/50'}">${d}</span>`;
+      }).join('');
+    }
 
-    // FAQ 手風琴（一次展開一題）
+    // FAQ 手風琴
     document.querySelectorAll('.acc-btn').forEach(btn => btn.addEventListener('click', () => {
-      const item = btn.closest('.acc-item');
-      const isOpen = item.classList.contains('open');
+      const item = btn.closest('.acc-item'), isOpen = item.classList.contains('open');
       document.querySelectorAll('.acc-item').forEach(i => { i.classList.remove('open'); i.querySelector('.acc-btn').setAttribute('aria-expanded', 'false'); });
       if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
     }));
 
+    // 手機選單
+    const menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => { const open = !mobileMenu.classList.toggle('hidden'); menuBtn.setAttribute('aria-expanded', open); });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // 導覽列陰影
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => navbar.classList.toggle('shadow-card', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
     // 進場淡入
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.12 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // 圖示（放最後，讓評價等動態內容的圖示也能顯示）
+    lucide.createIcons();
   </script>
 </body>
 </html>
